@@ -272,21 +272,7 @@ main.ki-main{flex:1;padding:48px 48px 80px;max-width:840px;}
 </head>
 <body>
 
-<div id="gate" style="position:fixed;inset:0;background:#0C0C0E;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Sora',sans-serif;z-index:9999;padding:24px">
-  <div style="font-family:'DM Serif Display',serif;font-size:32px;color:#fff;margin-bottom:6px">People<em style="color:#C9B99A;font-style:normal">Core</em></div>
-  <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9A8A72;margin-bottom:48px">Kit de Entrevista · Bônus</div>
-  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(201,185,154,.2);border-radius:16px;padding:40px 48px;width:100%;max-width:360px;text-align:center">
-    <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:6px">Acesso restrito</div>
-    <div style="font-size:13px;color:#9A9490;margin-bottom:28px;line-height:1.6">Digite a senha recebida no e-mail do bônus.</div>
-    <input id="gate-input" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')tentarKit()"
-      style="width:100%;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(201,185,154,.25);border-radius:10px;color:#fff;font-size:15px;font-family:'Sora',sans-serif;outline:none;text-align:center;letter-spacing:3px;margin-bottom:14px;box-sizing:border-box"/>
-    <button onclick="tentarKit()"
-      style="width:100%;padding:15px;background:#E8622A;border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer">Acessar</button>
-    <div id="gate-erro" style="color:#E8622A;font-size:12px;margin-top:12px;display:none">Senha incorreta. Tente novamente.</div>
-  </div>
-</div>
-
-<div id="conteudo" style="display:none">
+<div id="conteudo">
 <header class="ki-header">
   <div class="ki-logo">People<em>Core</em></div>
   <div class="ki-header-div"></div>
@@ -816,31 +802,8 @@ function goHome() {
   document.getElementById('splash').style.display = '';
 }
 
-function tentarKit() {
-  const input = document.getElementById('gate-input');
-  if (input.value.trim() === 'entrevista567') {
-    sessionStorage.setItem('kit_auth','1');
-    document.getElementById('gate').style.display = 'none';
-    document.getElementById('conteudo').style.display = 'block';
-    init();
-  } else {
-    document.getElementById('gate-erro').style.display = 'block';
-    input.value = '';
-    input.style.borderColor = '#E8622A';
-    setTimeout(() => {
-      document.getElementById('gate-erro').style.display = 'none';
-      input.style.borderColor = 'rgba(201,185,154,.25)';
-    }, 2000);
-  }
-}
-
-if (sessionStorage.getItem('kit_auth') === '1') {
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('conteudo').style.display = 'block';
-  init();
-}
+init();
 </script>
 </div>
 </body>
-<!-- v1 -->
 </html>
